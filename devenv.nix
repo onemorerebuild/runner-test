@@ -30,6 +30,10 @@
     echo hello from $GREET
   '';
 
+  scripts.next.exec = ''
+    git add . && git commit -m "$1" && git push
+  '';
+
   # https://devenv.sh/basics/
   enterShell = ''
     hello         # Run scripts directly
