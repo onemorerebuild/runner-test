@@ -15,11 +15,8 @@ jobs:
       - name: Measure
         run: bash scripts/measurements.sh "Before"
 
-      - name: Remove packages
-        run: bash scripts/keep.sh
-
-      - name: Remove the rest
-        run: bash scripts/strip.sh
+      - name: Strip to bare
+        run: time bash scripts/bare.sh
 
       - name: Measure again
         run: bash scripts/measurements.sh "After"
