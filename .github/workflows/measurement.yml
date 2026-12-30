@@ -1,17 +1,16 @@
 name: Measurement
+
 on: push
+
 permissions: {}
+
 jobs:
-  Empty:
+  measure:
     runs-on: ubuntu-26.04
+    timeout-minutes: 10
     steps:
-      - name: Map Disk
-        run: df -h / /mnt
-      - name: Map processes
-        run: ps -e --no-headers | wc -l
-      - name: Map Services
-        run: systemctl list-units --type=service --state=running --no-pager
-      - name: Map Ports
-        run: sudo ss -tulpn
-      - name: Map biggest folders
-        run: sudo du -xh --max-depth=2 /usr/opt 2>/dev/null | sort -rh | head -25
+      - name: Get Code 
+        run: git clone --depth 1 --branch "$GITHUB_REF_NAME" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" .
+
+      - name: Measure
+        run: bash scripts/measurements.sh "Information From Github"
