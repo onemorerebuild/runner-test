@@ -21,11 +21,5 @@ jobs:
       - name: Measure again
         run: bash scripts/measurements.sh "After Stopping Services"
 
-      - name: What is left
-        run: |
-          echo "== Packages: $(dpkg-query -W | wc -l)"
-          dpkg-query -W -f='${Installed-Size}\t${Package}\n' | sort -rn | head -60
-          echo "== Not from apt"
-          sudo du -ah --max-depth=1 /usr/local/bin /usr/local/lib /usr/local/share /usr/libexec /usr/share /usr/lib /opt 2>/dev/null | sort -rh | head -50
-          echo "== Services"
-          systemctl list-units --type=service --state=running --no-legend --plain | cut -d' ' -f1
+      - name: Strip
+        run: bash scripts/strip.sh
