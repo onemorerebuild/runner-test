@@ -22,4 +22,4 @@ jobs:
         run: bash scripts/measurements.sh "After Stopping Services"
 
       - name: Biggest directories
-        run: sudo du -xh --max-depth=2 / 2>/dev/null | sort -rh | head -30
+        run: sudo du -xh --max-depth=2 /usr/local /usr/share /var/lib 2>/dev/null | sort -rh | head -30
