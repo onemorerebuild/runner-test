@@ -20,3 +20,6 @@ jobs:
 
       - name: Measure again
         run: bash scripts/measurements.sh "After"
+
+      - name: What is still here
+        run: bash scripts/leftover.sh
