@@ -14,4 +14,4 @@ jobs:
       - name: Map Ports
         run: sudo ss -tulpn
       - name: Map biggest folders
-        run: sudo du -xh --max-depth=2 /usr/opt 2>/dev/null | sort - rh | head -25
+        run: sudo du -xh --max-depth=2 /usr/opt 2>/dev/null | sort -rh | head -25
