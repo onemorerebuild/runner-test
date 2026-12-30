@@ -10,13 +10,8 @@ keep=(
 apt-mark showmanual | xargs sudo apt-mark auto > /dev/null
 sudo apt-mark manual "${keep[@]}" > /dev/null
 
-apt-get autoremove --purge --simulate \
+time sudo DEBIAN_FRONTEND=noninteractive apt-get autoremove --purge --yes \
   -o APT::AutoRemove::RecommendsImportant=false \
-  -o APT::AutoRemove::SuggestsImportant=false > plan.txt
+  -o APT::AutoRemove::SuggestsImportant=false > removed.txt
 
-awk '/^(Purg|Remv)/ {print $2}' plan.txt | sort -u > gone.txt
-dpkg-query -W -f='${Package}\n' | sort -u > all.txt
-
-echo "Now: $(wc -l < all.txt), would go: $(wc -l < gone.txt)"
-echo "== Would stay"
-comm -23 all.txt gone.txt | xargs
+echo "- Packages left: $(dpkg-query -W | wc -l)" | tee -a "$GITHUB_STEP_SUMMARY"
